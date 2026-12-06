@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Welcome G05 - Aya N9raw</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-image: url("IMG_1064.jpeg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+      position: relative;
+      transition: background-image 0.35s ease;
+    }
+
+    body.second-bg {
+      background-image: url("IMG.04.4.jpeg");
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+      padding: 16px;
+    }
+
+    .page.active {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .welcome-title {
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 26px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .wave-box-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      padding: 4px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+      animation: wavePulse 3s ease-in-out infinite;
+    }
+
+    .wave-box-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      background: conic-gradient(
+        from 0deg,
+        #00f5d4,
+        #00bbf9,
+        #9b5de5,
+        #f15bb5,
+        #00f5d4
+      );
+      animation: waveSpin 5s linear infinite;
+    }
+
+    @keyframes waveSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.06); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes wavePulse {
+      0%, 100% { border-radius: 28px 34px 26px 36px; }
+      50% { border-radius: 36px 26px 34px 28px; }
+    }
+
+    .wave-box {
+      position: relative;
+      background: rgba(12, 16, 28, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 25px;
+      padding: 36px 20px;
+      text-align: center;
+      color: #ffffff;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .start-btn {
+      padding: 16px 38px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #007AFF, #00e5ff);
+      box-shadow: 0 10px 25px rgba(0, 210, 255, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .start-btn:active {
+      transform: scale(0.96);
+      opacity: 0.92;
+    }
+
+    .question-text {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 22px;
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .choices {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .choice-btn {
+      flex: 1;
+      padding: 13px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      color: #ffffff;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #00c853, #00e5ff);
+    }
+
+    .btn-no {
+      background: linear-gradient(135deg, #ff3d00, #ff9100);
+    }
+
+    .hidden-step {
+      display: none;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      width: 100%;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 22px;
+      padding: 18px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      width: 100%;
+    }
+
+    .bold-statement {
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.5;
+      color: #ffd54f;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.8);
+    }
+
+    .final-media-box {
+      display: none;
+      margin-top: 20px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      background: #090c14;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      width: 100%;
+    }
+
+    .final-media-box img {
+      display: block;
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+    }
+
+    .made-by-bar {
+      padding: 14px 10px;
+      background: rgba(8, 11, 20, 0.96);
+      overflow: hidden;
+    }
+
+    .made-by-text {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #00f5d4;
+      text-shadow:
+        0 0 8px #00f5d4,
+        0 0 18px #00bbf9,
+        0 0 28px #9b5de5;
+      animation: glowSlide 2.6s ease-in-out infinite;
+    }
+
+    @keyframes glowSlide {
+      0% {
+        transform: translateX(-14px) scale(1);
+        filter: brightness(1);
+      }
+      50% {
+        transform: translateX(14px) scale(1.06);
+        filter: brightness(1.35);
+      }
+      100% {
+        transform: translateX(-14px) scale(1);
+        filter: brightness(1);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1: WELCOME G05 + Wave Box + Aya N9raw Button -->
+  <div class="page active" id="firstPage">
+    <div class="wrapper">
+      <div class="welcome-title">WELCOME G05</div>
+      <div class="wave-box-wrap">
+        <div class="wave-box">
+          <button class="start-btn" onclick="goToSecondPage()">Aya N9raw</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 2: Second Background + Questions + Results + Final Image -->
+  <div class="page" id="secondPage">
+    <div class="wave-box-wrap">
+      <div class="wave-box">
+
+        <div id="q1Block">
+          <div class="question-text">T9ra f Ouled fares ?</div>
+          <div class="choices">
+            <button class="choice-btn btn-yes" onclick="answerQ1()">Yes</button>
+            <button class="choice-btn btn-no" onclick="answerQ1()">No</button>
+          </div>
+        </div>
+
+        <div id="q2Block" class="hidden-step">
+          <div class="question-text">3tawk la bourse ?</div>
+          <div class="choices">
+            <button class="choice-btn btn-yes" onclick="answerQ2('yes')">Yes</button>
+            <button class="choice-btn btn-no" onclick="answerQ2('no')">No</button>
+          </div>
+        </div>
+
+        <div id="finalTextBox" class="result-box">
+          <div id="finalStatement" class="bold-statement"></div>
+        </div>
+
+        <div id="finalMediaBox" class="final-media-box">
+          <img src="IMG.04.499.jpeg" alt="Final image">
+          <div class="made-by-bar">
+            <div class="made-by-text">made by Mouha 😁</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let finalTimer = null;
+
+    function goToSecondPage() {
+      document.getElementById("firstPage").classList.remove("active");
+      document.body.classList.add("second-bg");
+      document.getElementById("secondPage").classList.add("active");
+    }
+
+    function answerQ1() {
+      document.getElementById("q2Block").style.display = "block";
+    }
+
+    function answerQ2(choice) {
+      const textBox = document.getElementById("finalTextBox");
+      const statementEl = document.getElementById("finalStatement");
+      const mediaBox = document.getElementById("finalMediaBox");
+
+      if (choice === "yes") {
+        statementEl.setAttribute("dir", "rtl");
+        statementEl.innerText = "لديك عبودية غدا يا عبد";
+      } else {
+        statementEl.setAttribute("dir", "rtl");
+        statementEl.innerText = "طلاب";
+      }
+
+      textBox.style.display = "block";
+      mediaBox.style.display = "none";
+
+      if (finalTimer) {
+        clearTimeout(finalTimer);
+      }
+
+      finalTimer = setTimeout(() => {
+        mediaBox.style.display = "block";
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
